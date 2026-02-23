@@ -1,0 +1,4 @@
+flask==3.1.0
+flask-socketio==5.5.1
+pyyaml==6.0.2
+eventlet==0.39.1

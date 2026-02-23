@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InGen Park Operations Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/terminal.css">
+</head>
+<body>
+    <div id="crt">
+        <div id="screen">
+            <pre id="output"></pre>
+            <div id="input-line">
+                <span id="prompt"></span>
+                <span id="input-display"></span>
+                <span id="cursor">█</span>
+            </div>
+        </div>
+        <div id="scanlines"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/js/terminal.js"></script>
+</body>
+</html>

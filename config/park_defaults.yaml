@@ -1,0 +1,100 @@
+zones:
+  arrival_zone:
+    display_name: "Arrival Zone"
+    gate: locked
+    power: "on"
+    system: online
+
+  guest_area:
+    display_name: "Guest Area"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  employee_area:
+    display_name: "Employee Area"
+    gate: locked
+    power: "on"
+    system: online
+
+  scientific_research:
+    display_name: "Scientific Research"
+    gate: locked
+    power: "on"
+    system: online
+
+  classified_area:
+    display_name: "Classified Area"
+    gate: locked
+    power: "on"
+    system: online
+
+  restricted_access:
+    display_name: "Restricted Access"
+    gate: locked
+    power: "on"
+    system: online
+
+  lagoon:
+    display_name: "Lagoon"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  interactive_park:
+    display_name: "Interactive Park"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  guided_tour_park:
+    display_name: "Guided Tour Park"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  reserve_1:
+    display_name: "Reserve 1"
+    gate: locked
+    power: "on"
+    system: online
+
+  reserve_2:
+    display_name: "Reserve 2"
+    gate: locked
+    power: "on"
+    system: online
+
+  reserve_3:
+    display_name: "Reserve 3"
+    gate: locked
+    power: "on"
+    system: online
+
+  reserve_4:
+    display_name: "Reserve 4"
+    gate: locked
+    power: "on"
+    system: online
+
+infrastructure:
+  power:
+    main_generator: "on"
+    backup_generator: auto
+    fuel_reserves: "87"
+    load_shedding: disabled
+
+  water:
+    main_pump: "on"
+    treatment_facility: "on"
+    reservoir_level: "94"
+    lagoon_flow: open
+    fire_suppression: armed
+
+  comms:
+    radio_network: "on"
+    satellite_uplink: "on"
+    internal_intercom: "on"
+    pa_system: "on"
+    emergency_beacon: standby
+    perimeter_sensors: "on"

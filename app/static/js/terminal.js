@@ -1,0 +1,235 @@
+(function () {
+    "use strict";
+
+    const outputEl = document.getElementById("output");
+    const inputLineEl = document.getElementById("input-line");
+    const promptEl = document.getElementById("prompt");
+    const inputDisplayEl = document.getElementById("input-display");
+    const cursorEl = document.getElementById("cursor");
+    const screenEl = document.getElementById("screen");
+    const crtEl = document.getElementById("crt");
+
+    let socket;
+    let inputBuffer = "";
+    let isPassword = false;
+    let inputEnabled = false;
+    let history = [];
+    let historyIdx = -1;
+    let tempBuffer = "";
+
+    const queue = [];
+    let processing = false;
+
+    function scrollToBottom() {
+        screenEl.scrollTop = screenEl.scrollHeight;
+    }
+
+    function appendOutput(text) {
+        outputEl.textContent += text;
+        scrollToBottom();
+    }
+
+    function clearScreen() {
+        outputEl.textContent = "";
+    }
+
+    function showInputLine(promptText, password) {
+        promptEl.textContent = promptText;
+        inputBuffer = "";
+        isPassword = password;
+        inputDisplayEl.textContent = "";
+        inputLineEl.style.display = "block";
+        inputEnabled = true;
+        historyIdx = -1;
+        tempBuffer = "";
+        scrollToBottom();
+    }
+
+    function hideInputLine() {
+        inputLineEl.style.display = "none";
+        inputEnabled = false;
+    }
+
+    /* ── Queue system for sequential rendering ── */
+
+    function enqueue(item) {
+        queue.push(item);
+        processQueue();
+    }
+
+    async function processQueue() {
+        if (processing) return;
+        processing = true;
+
+        while (queue.length > 0) {
+            const item = queue.shift();
+            switch (item.type) {
+                case "output":
+                    if (item.effect === "typewriter") {
+                        await typewriter(item.text);
+                    } else {
+                        appendOutput(item.text);
+                    }
+                    break;
+                case "clear":
+                    clearScreen();
+                    break;
+                case "prompt":
+                    showInputLine(item.text, item.password);
+                    break;
+                case "alert":
+                    showAlert(item.text);
+                    break;
+            }
+        }
+        processing = false;
+    }
+
+    function typewriter(text) {
+        return new Promise((resolve) => {
+            let i = 0;
+            const speed = 18;
+            function tick() {
+                if (i < text.length) {
+                    const chunk = text.substring(i, Math.min(i + 3, text.length));
+                    outputEl.textContent += chunk;
+                    i += chunk.length;
+                    scrollToBottom();
+                    setTimeout(tick, speed);
+                } else {
+                    resolve();
+                }
+            }
+            tick();
+        });
+    }
+
+    function showAlert(text) {
+        crtEl.classList.remove("alert-flash");
+        void crtEl.offsetWidth;
+        crtEl.classList.add("alert-flash");
+
+        const alertLine = "\n" + text + "\n";
+        const span = document.createElement("span");
+        span.className = "alert-text";
+        span.textContent = alertLine;
+        outputEl.appendChild(span);
+        scrollToBottom();
+
+        setTimeout(() => crtEl.classList.remove("alert-flash"), 600);
+    }
+
+    /* ── Keyboard input ── */
+
+    function updateInputDisplay() {
+        if (isPassword) {
+            inputDisplayEl.textContent = "•".repeat(inputBuffer.length);
+        } else {
+            inputDisplayEl.textContent = inputBuffer;
+        }
+        scrollToBottom();
+    }
+
+    function submitInput() {
+        const text = inputBuffer;
+        const displayText = isPassword
+            ? "•".repeat(text.length)
+            : text;
+
+        appendOutput(promptEl.textContent + displayText + "\n");
+        hideInputLine();
+
+        if (text && !isPassword) {
+            history.push(text);
+            if (history.length > 50) history.shift();
+        }
+
+        socket.emit("input", { text: text });
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (!inputEnabled) return;
+
+        if (e.key === "Enter") {
+            e.preventDefault();
+            submitInput();
+        } else if (e.key === "Backspace") {
+            e.preventDefault();
+            if (inputBuffer.length > 0) {
+                inputBuffer = inputBuffer.slice(0, -1);
+                updateInputDisplay();
+            }
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!isPassword && history.length > 0) {
+                if (historyIdx === -1) {
+                    tempBuffer = inputBuffer;
+                    historyIdx = history.length - 1;
+                } else if (historyIdx > 0) {
+                    historyIdx--;
+                }
+                inputBuffer = history[historyIdx];
+                updateInputDisplay();
+            }
+        } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (!isPassword && historyIdx !== -1) {
+                if (historyIdx < history.length - 1) {
+                    historyIdx++;
+                    inputBuffer = history[historyIdx];
+                } else {
+                    historyIdx = -1;
+                    inputBuffer = tempBuffer;
+                }
+                updateInputDisplay();
+            }
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+            e.preventDefault();
+            inputBuffer += e.key;
+            updateInputDisplay();
+        }
+    });
+
+    /* Clicking the screen focuses input (for mobile / general UX) */
+    screenEl.addEventListener("click", function () {
+        /* no-op but keeps attention on the page */
+    });
+
+    /* ── Socket.IO connection ── */
+
+    socket = io();
+
+    socket.on("output", function (data) {
+        hideInputLine();
+        enqueue({
+            type: "output",
+            text: data.text,
+            effect: data.effect || "instant",
+        });
+    });
+
+    socket.on("clear", function () {
+        enqueue({ type: "clear" });
+    });
+
+    socket.on("prompt", function (data) {
+        enqueue({
+            type: "prompt",
+            text: data.text,
+            password: data.password || false,
+        });
+    });
+
+    socket.on("alert", function (data) {
+        enqueue({ type: "alert", text: data.text });
+    });
+
+    socket.on("disconnect", function () {
+        appendOutput("\n*** CONNECTION LOST ***\n");
+        hideInputLine();
+    });
+
+    socket.on("connect", function () {
+        /* Server sends boot sequence on connect */
+    });
+})();

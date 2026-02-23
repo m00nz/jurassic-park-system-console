@@ -1,0 +1,11 @@
+services:
+  console:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      - FLASK_SECRET_KEY=change-me-for-your-game-session
+    restart: unless-stopped

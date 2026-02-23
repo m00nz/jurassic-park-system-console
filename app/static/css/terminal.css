@@ -1,0 +1,154 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #33ff33;
+    --green-dim: #20cc20;
+    --green-glow: rgba(51, 255, 51, 0.4);
+    --bg: #0a0a0a;
+    --bg-screen: #0c1a0c;
+}
+
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#crt {
+    position: relative;
+    width: min(960px, 95vw);
+    height: min(720px, 90vh);
+    background: var(--bg);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+        0 0 80px rgba(51, 255, 51, 0.08),
+        inset 0 0 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Vignette */
+#crt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+    pointer-events: none;
+    z-index: 3;
+}
+
+#screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 28px 32px;
+    overflow-y: auto;
+    background: var(--bg-screen);
+    z-index: 1;
+}
+
+/* Hide scrollbar but keep scrolling */
+#screen::-webkit-scrollbar {
+    width: 0;
+}
+#screen {
+    scrollbar-width: none;
+}
+
+#output {
+    font-family: 'VT323', 'Courier New', monospace;
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--green);
+    text-shadow: 0 0 6px var(--green-glow);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#input-line {
+    font-family: 'VT323', 'Courier New', monospace;
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--green);
+    text-shadow: 0 0 6px var(--green-glow);
+    display: none;
+    white-space: pre;
+}
+
+#prompt {
+    color: var(--green-dim);
+}
+
+#input-display {
+    color: var(--green);
+}
+
+#cursor {
+    animation: blink 1s step-end infinite;
+    color: var(--green);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Scanlines overlay */
+#scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.25) 2px,
+        rgba(0, 0, 0, 0.25) 4px
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Subtle flicker */
+#crt {
+    animation: flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.985; }
+    100% { opacity: 1; }
+}
+
+/* Alert flash */
+.alert-flash {
+    animation: alertPulse 0.5s ease-out;
+}
+
+@keyframes alertPulse {
+    0% { background-color: rgba(255, 60, 60, 0.15); }
+    100% { background-color: transparent; }
+}
+
+.alert-text {
+    color: #ff4444;
+    text-shadow: 0 0 8px rgba(255, 68, 68, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #output, #input-line {
+        font-size: 16px;
+    }
+    #screen {
+        padding: 16px;
+    }
+}

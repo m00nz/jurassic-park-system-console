@@ -1,0 +1,61 @@
+ZONES = [
+    ("arrival_zone", "Arrival Zone"),
+    ("guest_area", "Guest Area"),
+    ("employee_area", "Employee Area"),
+    ("scientific_research", "Scientific Research"),
+    ("classified_area", "Classified Area"),
+    ("restricted_access", "Restricted Access"),
+    ("lagoon", "Lagoon"),
+    ("interactive_park", "Interactive Park"),
+    ("guided_tour_park", "Guided Tour Park"),
+    ("reserve_1", "Reserve 1"),
+    ("reserve_2", "Reserve 2"),
+    ("reserve_3", "Reserve 3"),
+    ("reserve_4", "Reserve 4"),
+]
+
+
+class MenuContext:
+    """Passed to every menu render/handle_input call."""
+
+    def __init__(self, username, role, state, broadcast_fn=None):
+        self.username = username
+        self.role = role
+        self.state = state
+        self._broadcast_fn = broadcast_fn
+
+    def is_admin(self):
+        return self.role in ("admin", "gm")
+
+    def is_gm(self):
+        return self.role == "gm"
+
+    def broadcast(self, message):
+        if self._broadcast_fn:
+            self._broadcast_fn(message)
+
+
+class Menu:
+    """
+    Base class for all menus.
+
+    Subclasses must implement render() and handle_input().
+
+    handle_input() return values:
+      - A Menu instance     -> push it onto the navigation stack
+      - "back"              -> pop current menu (go to parent)
+      - "logout"            -> end the session
+      - ("message", "text") -> show message, then re-render current menu
+      - None                -> re-render current menu (invalid input, etc.)
+    """
+
+    title = "MENU"
+
+    def render(self, ctx):
+        raise NotImplementedError
+
+    def handle_input(self, choice, ctx):
+        raise NotImplementedError
+
+    def get_prompt(self, ctx):
+        return "Select option: "
