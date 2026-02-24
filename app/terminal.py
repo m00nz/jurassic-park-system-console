@@ -29,7 +29,7 @@ Loading zone control matrices.......... OK
 """
 
 
-def register_handlers(socketio, auth, state):
+def register_handlers(socketio, auth, state, messages=None):
 
     def _broadcast_alert(message):
         for sid, sess in sessions.items():
@@ -38,7 +38,8 @@ def register_handlers(socketio, auth, state):
 
     def _make_ctx(session):
         return MenuContext(
-            session["username"], session["role"], state, _broadcast_alert
+            session["username"], session["role"], state, _broadcast_alert,
+            messages=messages,
         )
 
     def _render_current_menu(session, message=None):

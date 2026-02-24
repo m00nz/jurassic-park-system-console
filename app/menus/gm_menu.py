@@ -37,6 +37,7 @@ class GMToolsMenu(Menu):
         lines.append("  4. View All State")
         lines.append("  5. Edit State Key")
         lines.append("  6. Reset All State to Defaults")
+        lines.append("  7. Send Message")
         lines.append("  0. Back")
         lines.append("")
         return "\n".join(lines)
@@ -56,6 +57,8 @@ class GMToolsMenu(Menu):
             return EditStateMenu()
         elif choice == "6":
             return ConfirmResetMenu()
+        elif choice == "7":
+            return ComposeMessageMenu()
         elif choice == "0":
             return "back"
         return None
@@ -254,3 +257,86 @@ class ConfirmResetMenu(Menu):
             ctx.state.reset()
             return ("message", "All state reset to defaults.")
         return "back"
+
+
+class ComposeMessageMenu(Menu):
+    """Multi-step message composer for GM use."""
+
+    title = "COMPOSE MESSAGE"
+
+    STEPS = ["sender", "receivers", "subject", "body"]
+
+    def __init__(self):
+        self._step = 0
+        self._data = {}
+
+    def render(self, ctx):
+        step = self.STEPS[self._step]
+        lines = [
+            "COMPOSE MESSAGE",
+            "─" * 40,
+            "",
+        ]
+
+        if self._data:
+            for k, v in self._data.items():
+                display = v if isinstance(v, str) else ", ".join(v)
+                lines.append(f"  {k.capitalize()}: {display}")
+            lines.append("")
+
+        prompts = {
+            "sender": "Enter sender username (or 'cancel'):",
+            "receivers": "Enter receiver(s), comma-separated (or '*' for all):",
+            "subject": "Enter subject line:",
+            "body": "Enter message body (single line):",
+        }
+        lines.append(f"  {prompts[step]}")
+        lines.append("")
+        return "\n".join(lines)
+
+    def get_prompt(self, ctx):
+        step = self.STEPS[self._step]
+        labels = {
+            "sender": "From: ",
+            "receivers": "To: ",
+            "subject": "Subject: ",
+            "body": "Message: ",
+        }
+        return labels[step]
+
+    def handle_input(self, choice, ctx):
+        if choice.lower() == "cancel":
+            return "back"
+        if not choice:
+            return None
+
+        step = self.STEPS[self._step]
+
+        if step == "sender":
+            self._data["sender"] = choice.strip()
+        elif step == "receivers":
+            if choice.strip() == "*":
+                self._data["receivers"] = ["*"]
+            else:
+                self._data["receivers"] = [
+                    r.strip() for r in choice.split(",") if r.strip()
+                ]
+                if not self._data["receivers"]:
+                    return None
+        elif step == "subject":
+            self._data["subject"] = choice.strip()
+        elif step == "body":
+            self._data["body"] = choice.strip()
+
+        self._step += 1
+
+        if self._step >= len(self.STEPS):
+            ctx.messages.add_message(
+                sender=self._data["sender"],
+                receivers=self._data["receivers"],
+                subject=self._data["subject"],
+                body=self._data["body"],
+            )
+            return ("message", "Message sent and saved.")
+
+        return None

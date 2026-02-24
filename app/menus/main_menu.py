@@ -16,36 +16,67 @@ class MainMenu(Menu):
         lines = [HEADER, ""]
         lines.append("MAIN MENU")
         lines.append("─────────────────────────────────────")
-        lines.append("  1. System Status Overview")
-        lines.append("  2. Zone Management")
-        lines.append("  3. Power Plant")
-        lines.append("  4. Water Systems")
-        lines.append("  5. Communications")
-        if ctx.is_gm():
-            lines.append("  6. GM Tools")
+
+        if ctx.is_guest():
+            lines.append("  1. Messages")
+            lines.append("  2. Tourist Areas")
+        else:
+            lines.append("  1. Messages")
+            lines.append("  2. System Status Overview")
+            lines.append("  3. Zone Management")
+            lines.append("  4. Power Plant")
+            lines.append("  5. Water Systems")
+            lines.append("  6. Communications")
+            lines.append("  7. Scientific Research")
+            if ctx.is_gm():
+                lines.append("  8. GM Tools")
+
         lines.append("  0. Logout")
         lines.append("")
         return "\n".join(lines)
 
     def handle_input(self, choice, ctx):
+        if choice == "0":
+            return "logout"
+
+        if ctx.is_guest():
+            return self._handle_guest(choice, ctx)
+        return self._handle_staff(choice, ctx)
+
+    def _handle_guest(self, choice, ctx):
         if choice == "1":
+            from app.menus.messages_menu import MessagesMenu
+            return MessagesMenu()
+        elif choice == "2":
+            from app.menus.guest_menu import TouristAreasMenu
+            return TouristAreasMenu()
+        return None
+
+    def _handle_staff(self, choice, ctx):
+        if choice == "1":
+            from app.menus.messages_menu import MessagesMenu
+            return MessagesMenu()
+        elif choice == "2":
             from app.menus.status_menu import StatusOverviewMenu
             return StatusOverviewMenu()
-        elif choice == "2":
+        elif choice == "3":
             from app.menus.zone_menu import ZoneListMenu
             return ZoneListMenu()
-        elif choice == "3":
+        elif choice == "4":
             from app.menus.power_menu import PowerPlantMenu
             return PowerPlantMenu()
-        elif choice == "4":
+        elif choice == "5":
             from app.menus.water_menu import WaterSystemsMenu
             return WaterSystemsMenu()
-        elif choice == "5":
+        elif choice == "6":
             from app.menus.comms_menu import CommsMenu
             return CommsMenu()
-        elif choice == "6" and ctx.is_gm():
+        elif choice == "7":
+            if ctx.is_scientist():
+                from app.menus.science_menu import ScientificResearchMenu
+                return ScientificResearchMenu()
+            return ("message", "*** ACCESS DENIED *** Insufficient clearance level.")
+        elif choice == "8" and ctx.is_gm():
             from app.menus.gm_menu import GMToolsMenu
             return GMToolsMenu()
-        elif choice == "0":
-            return "logout"
         return None

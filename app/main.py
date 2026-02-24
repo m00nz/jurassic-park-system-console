@@ -4,6 +4,7 @@ from flask_socketio import SocketIO
 
 from app.auth import AuthManager
 from app.state import StateManager
+from app.messages import MessageManager
 from app import terminal
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -23,8 +24,9 @@ state = StateManager(
     db_path=os.path.join(data_dir, "park.db"),
     defaults_path=os.path.join(config_dir, "park_defaults.yaml"),
 )
+messages = MessageManager(os.path.join(config_dir, "messages.yaml"))
 
-terminal.register_handlers(socketio, auth, state)
+terminal.register_handlers(socketio, auth, state, messages)
 
 
 @app.route("/")

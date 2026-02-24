@@ -41,8 +41,8 @@ users:
 
   - username: hwu
     password: genetics4
-    role: user
-    display_name: H. Wu
+    role: scientist
+    display_name: "Dr. H. Wu"
 
   - username: lharding
     password: ilikecats7
@@ -79,4 +79,17 @@ users:
     role: user
     display_name: J. P. Morales
 
+  - username: tmurphy
+    password: dinosaur1
+    role: park_guest
+    display_name: "T. Murphy"
 
+  - username: lmurphy
+    password: computer2
+    role: park_guest
+    display_name: "L. Murphy"
+
+  - username: dgennaro
+    password: lawyerx5
+    role: park_guest
+    display_name: "D. Gennaro"

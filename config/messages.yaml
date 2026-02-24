@@ -1,0 +1,46 @@
+messages:
+  - sender: "SYSTEM"
+    receivers: ["*"]
+    subject: "Welcome to InGen ParkOS"
+    body: |
+      Welcome to the InGen Jurassic Park Operations Terminal.
+      This system provides authorized personnel with access to
+      park management, zone control, and communications.
+      Report any anomalies to your supervisor immediately.
+    sent_at: "1993-06-11 08:00"
+
+  - sender: "jarnold"
+    receivers: ["hwu", "dmalcolm"]
+    subject: "Lab Access Schedule Update"
+    body: |
+      Effective immediately, all laboratory access must be
+      logged through the main terminal. No exceptions.
+      Contact me if you have questions.
+    sent_at: "1993-06-11 09:15"
+
+  - sender: "gamemaster"
+    receivers: ["jarnold", "rmuldoon"]
+    subject: "Visitor Tour - VIP Group"
+    body: |
+      We have a VIP inspection group arriving this weekend.
+      Ensure all systems are operational and all zones are
+      presentable. I want everything running perfectly.
+    sent_at: "1993-06-11 10:30"
+
+  - sender: "hwu"
+    receivers: ["gamemaster"]
+    subject: "Lysine Contingency Report"
+    body: |
+      Weekly report: All specimens remain lysine-dependent
+      as designed. No anomalies detected in the latest
+      blood work panels. Version 4.4 genomes stable.
+    sent_at: "1993-06-11 07:45"
+
+  - sender: "rmuldoon"
+    receivers: ["jarnold", "gamemaster"]
+    subject: "Perimeter Fence Inspection"
+    body: |
+      Completed full perimeter inspection of Reserve 4.
+      Fence integrity at 98%. Minor corrosion noted on
+      section 12-B, scheduled for maintenance Thursday.
+    sent_at: "1993-06-10 16:20"

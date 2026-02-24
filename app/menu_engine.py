@@ -18,10 +18,11 @@ ZONES = [
 class MenuContext:
     """Passed to every menu render/handle_input call."""
 
-    def __init__(self, username, role, state, broadcast_fn=None):
+    def __init__(self, username, role, state, broadcast_fn=None, messages=None):
         self.username = username
         self.role = role
         self.state = state
+        self.messages = messages
         self._broadcast_fn = broadcast_fn
 
     def is_admin(self):
@@ -29,6 +30,12 @@ class MenuContext:
 
     def is_gm(self):
         return self.role == "gm"
+
+    def is_scientist(self):
+        return self.role in ("scientist", "gm")
+
+    def is_guest(self):
+        return self.role == "park_guest"
 
     def broadcast(self, message):
         if self._broadcast_fn:
