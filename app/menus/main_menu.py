@@ -28,8 +28,10 @@ class MainMenu(Menu):
             lines.append("  5. Water Systems")
             lines.append("  6. Communications")
             lines.append("  7. Scientific Research")
+            if ctx.is_admin():
+                lines.append("  8. User Directory")
             if ctx.is_gm():
-                lines.append("  8. GM Tools")
+                lines.append("  9. GM Tools")
 
         lines.append("  0. Logout")
         lines.append("")
@@ -76,7 +78,10 @@ class MainMenu(Menu):
                 from app.menus.science_menu import ScientificResearchMenu
                 return ScientificResearchMenu()
             return ("message", "*** ACCESS DENIED *** Insufficient clearance level.")
-        elif choice == "8" and ctx.is_gm():
+        elif choice == "8" and ctx.is_admin():
+            from app.menus.gm_menu import UserListMenu
+            return UserListMenu()
+        elif choice == "9" and ctx.is_gm():
             from app.menus.gm_menu import GMToolsMenu
             return GMToolsMenu()
         return None

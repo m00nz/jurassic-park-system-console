@@ -365,6 +365,35 @@ class ActiveOperationsMenu(Menu):
         return None
 
 
+class UserListMenu(Menu):
+    title = "USER DIRECTORY"
+
+    def render(self, ctx):
+        users = ctx.auth.get_all_users() if ctx.auth else []
+        lines = [
+            "USER DIRECTORY",
+            "═" * 60,
+            "",
+            f"  {'USERNAME':<18} {'ROLE':<14} {'DISPLAY NAME'}",
+            "  " + "─" * 55,
+        ]
+        for u in users:
+            lines.append(
+                f"  {u['username']:<18} {u['role']:<14} {u['display_name']}"
+            )
+        lines.append("")
+        lines.append(f"  Total: {len(users)} users")
+        lines.append("")
+        lines.append("  0. Back")
+        lines.append("")
+        return "\n".join(lines)
+
+    def handle_input(self, choice, ctx):
+        if choice == "0":
+            return "back"
+        return None
+
+
 class ComposeMessageMenu(Menu):
     """Multi-step message composer for GM use."""
 

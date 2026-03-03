@@ -41,7 +41,7 @@ def register_handlers(socketio, auth, state, messages=None):
     def _make_ctx(session):
         return MenuContext(
             session["username"], session["role"], state, _broadcast_alert,
-            messages=messages,
+            messages=messages, auth=auth,
         )
 
     def _render_current_menu(session, sid=None, message=None):

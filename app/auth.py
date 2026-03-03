@@ -26,3 +26,15 @@ class AuthManager:
 
     def get_user(self, username):
         return self._users.get(username.lower())
+
+    def get_all_users(self):
+        """Return all non-GM users (without passwords)."""
+        return [
+            {
+                "username": u["username"],
+                "role": u["role"],
+                "display_name": u.get("display_name", u["username"]),
+            }
+            for u in self._users.values()
+            if u.get("role") != "gm"
+        ]
