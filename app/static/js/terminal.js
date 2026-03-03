@@ -2,6 +2,7 @@
     "use strict";
 
     const outputEl = document.getElementById("output");
+    const progressLineEl = document.getElementById("progress-line");
     const inputLineEl = document.getElementById("input-line");
     const promptEl = document.getElementById("prompt");
     const inputDisplayEl = document.getElementById("input-display");
@@ -102,6 +103,27 @@
             }
             tick();
         });
+    }
+
+    function buildProgressBar(description, percent) {
+        const barWidth = 30;
+        const filled = Math.round((percent / 100) * barWidth);
+        const empty = barWidth - filled;
+        const bar = "\u2588".repeat(filled) + "\u2591".repeat(empty);
+        const pct = String(percent).padStart(3, " ");
+        return "EXECUTING: " + description + "\n[" + bar + "] " + pct + "%\n";
+    }
+
+    function showProgress(description, percent) {
+        progressLineEl.textContent = buildProgressBar(description, percent);
+        progressLineEl.style.display = "block";
+        hideInputLine();
+        scrollToBottom();
+    }
+
+    function hideProgress() {
+        progressLineEl.textContent = "";
+        progressLineEl.style.display = "none";
     }
 
     function showAlert(text) {
@@ -222,6 +244,14 @@
 
     socket.on("alert", function (data) {
         enqueue({ type: "alert", text: data.text });
+    });
+
+    socket.on("progress", function (data) {
+        showProgress(data.description, data.percent);
+    });
+
+    socket.on("progress_complete", function () {
+        hideProgress();
     });
 
     socket.on("disconnect", function () {

@@ -53,6 +53,7 @@ class Menu:
       - "back"              -> pop current menu (go to parent)
       - "logout"            -> end the session
       - ("message", "text") -> show message, then re-render current menu
+      - ("operation", desc, [(key, val), ...]) -> progress bar, then apply changes
       - None                -> re-render current menu (invalid input, etc.)
     """
 

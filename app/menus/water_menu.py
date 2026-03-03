@@ -64,6 +64,12 @@ class WaterSystemsMenu(Menu):
         lines.append("")
         return "\n".join(lines)
 
+    def _make_change(self, ctx, description, key, value):
+        if ctx.is_gm():
+            ctx.state.set(key, value)
+            return ("message", description)
+        return ("operation", description, [(key, value)])
+
     def handle_input(self, choice, ctx):
         if choice == "0":
             return "back"
@@ -83,8 +89,8 @@ class WaterSystemsMenu(Menu):
             if choice == str(option_num):
                 next_idx = (states.index(val) + 1) % len(states) if val in states else 0
                 next_val = states[next_idx]
-                ctx.state.set(f"{PREFIX}.{key}", next_val)
-                return ("message", f"{label}: {val.upper()} -> {next_val.upper()}")
+                desc = f"{label}: {val.upper()} -> {next_val.upper()}"
+                return self._make_change(ctx, desc, f"{PREFIX}.{key}", next_val)
             option_num += 1
 
         if ctx.is_gm():

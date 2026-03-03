@@ -1,7 +1,9 @@
+import eventlet
 from flask import request
 from flask_socketio import emit
 
 from app.menu_engine import MenuContext
+from app import operations
 
 sessions = {}
 
@@ -42,16 +44,98 @@ def register_handlers(socketio, auth, state, messages=None):
             messages=messages,
         )
 
-    def _render_current_menu(session, message=None):
+    def _render_current_menu(session, sid=None, message=None):
         if not session["menu_stack"]:
             return
         menu = session["menu_stack"][-1]
         ctx = _make_ctx(session)
-        emit("clear")
+
+        def _emit(event, data=None):
+            if sid:
+                socketio.emit(event, data, to=sid) if data else socketio.emit(event, to=sid)
+            else:
+                emit(event, data) if data else emit(event)
+
+        _emit("clear")
         if message:
-            emit("output", {"text": f"\n{message}\n\n", "effect": "instant"})
-        emit("output", {"text": menu.render(ctx), "effect": "instant"})
-        emit("prompt", {"text": menu.get_prompt(ctx), "password": False})
+            _emit("output", {"text": f"\n{message}\n\n", "effect": "instant"})
+        _emit("output", {"text": menu.render(ctx), "effect": "instant"})
+        _emit("prompt", {"text": menu.get_prompt(ctx), "password": False})
+
+    def _start_operation(session, sid, description, changes, speed):
+        """Start a timed or manual progress operation for an admin."""
+        session["operation_active"] = True
+        op_id = operations.create_operation(sid, description, changes)
+
+        emit("progress", {"description": description, "percent": 0})
+
+        if speed == "manual":
+            return
+
+        speed_seconds = int(speed)
+        total_ticks = 20
+        interval = speed_seconds / total_ticks
+        step = 5
+
+        def _run_timed():
+            for tick in range(1, total_ticks + 1):
+                eventlet.sleep(interval)
+                op = operations.get_operation(op_id)
+                if op is None:
+                    return
+                pct = min(tick * step, 100)
+                operations.advance_operation(op_id, step)
+                socketio.emit("progress", {
+                    "description": description,
+                    "percent": pct,
+                }, to=sid)
+
+            _complete_operation(op_id, sid, session, description, changes)
+
+        socketio.start_background_task(_run_timed)
+
+    def _complete_operation(op_id, sid, session, description, changes):
+        """Apply changes and re-render the admin's menu after operation completes."""
+        operations.complete_operation(op_id)
+        for key, value in changes:
+            state.set(key, value)
+        session["operation_active"] = False
+        socketio.emit("progress_complete", to=sid)
+        _render_current_menu(session, sid=sid, message=description)
+
+    def complete_manual_operation(op_id):
+        """Called from GM menu to finish a manual operation at 100%."""
+        op = operations.get_operation(op_id)
+        if op is None:
+            return
+        sid = op["sid"]
+        session = sessions.get(sid)
+        if session is None:
+            operations.complete_operation(op_id)
+            return
+        _complete_operation(op_id, sid, session, op["description"], op["changes"])
+
+    def advance_manual_operation(op_id):
+        """Called from GM menu to advance a manual operation by 10%."""
+        new_pct = operations.advance_operation(op_id, 10)
+        if new_pct is None:
+            return None
+        op = operations.get_operation(op_id)
+        if op is None:
+            return None
+        socketio.emit("progress", {
+            "description": op["description"],
+            "percent": new_pct,
+        }, to=op["sid"])
+        if new_pct >= 100:
+            sid = op["sid"]
+            session = sessions.get(sid)
+            if session:
+                _complete_operation(op_id, sid, session, op["description"], op["changes"])
+        return new_pct
+
+    socketio._terminal_complete_manual = complete_manual_operation
+    socketio._terminal_advance_manual = advance_manual_operation
 
     @socketio.on("connect")
     def handle_connect():
@@ -63,6 +147,7 @@ def register_handlers(socketio, auth, state, messages=None):
             "menu_stack": [],
             "login_state": "username",
             "login_username": None,
+            "operation_active": False,
         }
         emit("clear")
         emit("output", {"text": BOOT_TEXT, "effect": "typewriter"})
@@ -78,12 +163,14 @@ def register_handlers(socketio, auth, state, messages=None):
         session = sessions.get(sid)
         if not session:
             return
+        if session.get("operation_active"):
+            return
         text = data.get("text", "").strip()
 
         if not session["authenticated"]:
             _handle_login(session, text, auth, state)
         else:
-            _handle_menu(session, text)
+            _handle_menu(session, text, sid)
 
     def _handle_login(session, text, auth_mgr, state_mgr):
         if session["login_state"] == "username":
@@ -130,7 +217,7 @@ def register_handlers(socketio, auth, state, messages=None):
                 session["login_username"] = None
                 emit("prompt", {"text": "Username: ", "password": False})
 
-    def _handle_menu(session, text):
+    def _handle_menu(session, text, sid):
         if not session["menu_stack"]:
             return
 
@@ -157,6 +244,16 @@ def register_handlers(socketio, auth, state, messages=None):
                 {"text": "\nSession terminated.\n\n", "effect": "instant"},
             )
             emit("prompt", {"text": "Username: ", "password": False})
+
+        elif isinstance(result, tuple) and result[0] == "operation":
+            _, description, changes = result
+            speed = state.get("config.operation_speed", "60")
+            if ctx.is_gm():
+                for key, value in changes:
+                    state.set(key, value)
+                _render_current_menu(session, message=description)
+            else:
+                _start_operation(session, sid, description, changes, speed)
 
         elif isinstance(result, tuple) and result[0] == "message":
             _render_current_menu(session, message=result[1])

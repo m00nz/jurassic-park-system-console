@@ -27,6 +27,9 @@ class GMToolsMenu(Menu):
     title = "GM TOOLS"
 
     def render(self, ctx):
+        speed = ctx.state.get("config.operation_speed", "60")
+        speed_label = {"30": "30s", "60": "1min", "300": "5min", "manual": "MANUAL"}.get(speed, speed)
+
         lines = []
         lines.append("GM TOOLS")
         lines.append("═" * 50)
@@ -38,6 +41,11 @@ class GMToolsMenu(Menu):
         lines.append("  5. Edit State Key")
         lines.append("  6. Reset All State to Defaults")
         lines.append("  7. Send Message")
+        lines.append(f"  8. Operation Speed [{speed_label}]")
+        if speed == "manual":
+            from app import operations
+            active = operations.get_active_operations()
+            lines.append(f"  9. Active Operations ({len(active)})")
         lines.append("  0. Back")
         lines.append("")
         return "\n".join(lines)
@@ -59,6 +67,13 @@ class GMToolsMenu(Menu):
             return ConfirmResetMenu()
         elif choice == "7":
             return ComposeMessageMenu()
+        elif choice == "8":
+            return OperationSpeedMenu()
+        elif choice == "9":
+            speed = ctx.state.get("config.operation_speed", "60")
+            if speed == "manual":
+                return ActiveOperationsMenu()
+            return None
         elif choice == "0":
             return "back"
         return None
@@ -257,6 +272,97 @@ class ConfirmResetMenu(Menu):
             ctx.state.reset()
             return ("message", "All state reset to defaults.")
         return "back"
+
+
+class OperationSpeedMenu(Menu):
+    title = "OPERATION SPEED"
+
+    SPEEDS = [
+        ("30", "30 seconds"),
+        ("60", "1 minute"),
+        ("300", "5 minutes"),
+        ("manual", "Manual (GM advances 10% at a time)"),
+    ]
+
+    def render(self, ctx):
+        current = ctx.state.get("config.operation_speed", "60")
+        lines = [
+            "OPERATION SPEED",
+            "─" * 50,
+            "",
+            "  Controls how long admin system changes take.",
+            "",
+        ]
+        for i, (val, label) in enumerate(self.SPEEDS, 1):
+            marker = " <--" if val == current else ""
+            lines.append(f"  {i}. {label}{marker}")
+        lines.append("  0. Back")
+        lines.append("")
+        return "\n".join(lines)
+
+    def handle_input(self, choice, ctx):
+        if choice == "0":
+            return "back"
+        try:
+            idx = int(choice) - 1
+            if 0 <= idx < len(self.SPEEDS):
+                val, label = self.SPEEDS[idx]
+                ctx.state.set("config.operation_speed", val)
+                return ("message", f"Operation speed set to: {label}")
+        except ValueError:
+            pass
+        return None
+
+
+class ActiveOperationsMenu(Menu):
+    title = "ACTIVE OPERATIONS"
+
+    def render(self, ctx):
+        from app import operations
+        active = operations.get_active_operations()
+        lines = [
+            "ACTIVE OPERATIONS",
+            "═" * 60,
+            "",
+        ]
+        if not active:
+            lines.append("  No active operations.")
+        else:
+            hdr = f"  {'#':<4} {'PROGRESS':<12} {'DESCRIPTION'}"
+            lines.append(hdr)
+            lines.append("  " + "─" * 55)
+            for i, op in enumerate(active, 1):
+                pct = f"{op['progress']}%"
+                lines.append(f"  {i:<4} {pct:<12} {op['description']}")
+        lines.append("")
+        lines.append("  Enter # to advance by 10%, or 0 to go back.")
+        lines.append("")
+        return "\n".join(lines)
+
+    def get_prompt(self, ctx):
+        return "Advance #: "
+
+    def handle_input(self, choice, ctx):
+        if choice == "0":
+            return "back"
+        from app import operations
+        active = operations.get_active_operations()
+        try:
+            idx = int(choice) - 1
+            if 0 <= idx < len(active):
+                op = active[idx]
+                from flask import current_app
+                sio = current_app.extensions.get("socketio")
+                if sio and hasattr(sio, "_terminal_advance_manual"):
+                    new_pct = sio._terminal_advance_manual(op["op_id"])
+                    if new_pct is not None:
+                        if new_pct >= 100:
+                            return ("message", f"Operation completed: {op['description']}")
+                        return ("message", f"Advanced to {new_pct}%: {op['description']}")
+                return ("message", "Could not advance operation.")
+        except ValueError:
+            pass
+        return None
 
 
 class ComposeMessageMenu(Menu):

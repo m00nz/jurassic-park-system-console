@@ -40,6 +40,9 @@ class StateManager:
             for prop, value in sys_data.items():
                 rows.append((f"infra.{sys_key}.{prop}", str(value)))
 
+        for cfg_key, cfg_value in defaults.get("config", {}).items():
+            rows.append((f"config.{cfg_key}", str(cfg_value)))
+
         conn.executemany(
             "INSERT OR REPLACE INTO state (key, value) VALUES (?, ?)", rows
         )

@@ -98,3 +98,6 @@ infrastructure:
     pa_system: "on"
     emergency_beacon: standby
     perimeter_sensors: "on"
+
+config:
+  operation_speed: "60"

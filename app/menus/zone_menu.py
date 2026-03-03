@@ -107,6 +107,13 @@ class ZoneDetailMenu(Menu):
         lines.append("")
         return "\n".join(lines)
 
+    def _make_change(self, ctx, description, key, value):
+        """Return operation tuple for admins, instant message for GM."""
+        if ctx.is_gm():
+            ctx.state.set(key, value)
+            return ("message", description)
+        return ("operation", description, [(key, value)])
+
     def handle_input(self, choice, ctx):
         p = self._prefix()
         system = ctx.state.get(f"{p}.system", "online")
@@ -121,16 +128,16 @@ class ZoneDetailMenu(Menu):
             if choice == str(option):
                 gate = ctx.state.get(f"{p}.gate", "locked")
                 new_gate = "unlocked" if gate == "locked" else "locked"
-                ctx.state.set(f"{p}.gate", new_gate)
                 name = ctx.state.get(f"{p}.display_name", self.zone_key)
-                return ("message", f"[{name}] Gate: {gate.upper()} -> {new_gate.upper()}")
+                desc = f"[{name}] Gate: {gate.upper()} -> {new_gate.upper()}"
+                return self._make_change(ctx, desc, f"{p}.gate", new_gate)
             option += 1
             if choice == str(option):
                 power = ctx.state.get(f"{p}.power", "on")
                 new_power = "off" if power == "on" else "on"
-                ctx.state.set(f"{p}.power", new_power)
                 name = ctx.state.get(f"{p}.display_name", self.zone_key)
-                return ("message", f"[{name}] Power: {power.upper()} -> {new_power.upper()}")
+                desc = f"[{name}] Power: {power.upper()} -> {new_power.upper()}"
+                return self._make_change(ctx, desc, f"{p}.power", new_power)
             option += 1
 
         if ctx.is_gm():
