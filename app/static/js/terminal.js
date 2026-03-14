@@ -81,6 +81,13 @@
                 case "alert":
                     showAlert(item.text);
                     break;
+                case "splash":
+                    clearScreen();
+                    outputEl.classList.add("splash-text");
+                    appendOutput(item.text);
+                    await new Promise(r => setTimeout(r, 3000));
+                    outputEl.classList.remove("splash-text");
+                    break;
             }
         }
         processing = false;
@@ -244,6 +251,10 @@
 
     socket.on("alert", function (data) {
         enqueue({ type: "alert", text: data.text });
+    });
+
+    socket.on("splash", function (data) {
+        enqueue({ type: "splash", text: data.text });
     });
 
     socket.on("progress", function (data) {

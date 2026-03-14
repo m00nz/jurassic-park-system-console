@@ -1,3 +1,4 @@
+import os
 import eventlet
 from flask import request
 from flask_socketio import emit
@@ -6,6 +7,12 @@ from app.menu_engine import MenuContext
 from app import operations
 
 sessions = {}
+
+_splash_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "config", "boot_screen.txt"
+)
+with open(_splash_path) as _f:
+    SPLASH_ART = _f.read()
 
 BOOT_TEXT = """\
 INGEN SYSTEMS BIOS v2.3
@@ -149,6 +156,7 @@ def register_handlers(socketio, auth, state, messages=None):
             "login_username": None,
             "operation_active": False,
         }
+        emit("splash", {"text": SPLASH_ART})
         emit("clear")
         emit("output", {"text": BOOT_TEXT, "effect": "typewriter"})
         emit("prompt", {"text": "Username: ", "password": False})

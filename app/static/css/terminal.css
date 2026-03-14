@@ -154,6 +154,11 @@ body {
     text-shadow: 0 0 8px rgba(255, 68, 68, 0.6);
 }
 
+#output.splash-text {
+    font-size: 11px;
+    line-height: 1.15;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     #output, #input-line {
@@ -161,5 +166,9 @@ body {
     }
     #screen {
         padding: 16px;
+    }
+    #output.splash-text {
+        font-size: 7px;
+        line-height: 1.1;
     }
 }
