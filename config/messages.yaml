@@ -83,6 +83,88 @@ messages:
       the end of the month to get them to us or the deal is off.
     sent_at: "91-12-27 19:15"
 
+  - sender: "UNKOWN SENDER"
+    receivers: ["iharding"]
+    subject: "An offer you can't refuse"
+    body: |
+      Ian. I have blood samples of from eight different species ready
+      to be wisked away to your biggest competitor unless you do exactly
+      as I say. You have 1 week to deliver one million dollars to this
+      bank account: CH5589144578488321412 in Switzerland.
+    sent_at: "91-12-12 13:37"
+
+  - sender: "iharding"
+    receivers: ["araymond", "hnelson"]
+    subject: "[FW] An offer you can't refuse"
+    body: |
+      Guys, it looks like one of our people is trying to blackmail me.
+      Can you see who sent this message? Keep this to yourselves and 
+      tell nobody.
+      ---
+      sender: UNKOWN SENDER
+      receivers: iharding
+      subject: An offer you can't refuse
+      Ian. I have blood samples of from eight different species ready
+      to be wisked away to your biggest competitor unless you do exactly
+      as I say. You have 1 week to deliver one million dollars to this
+      bank account: CH5589144578488321412 in Switzerland.
+    sent_at: "91-12-12 17:19"
+
+  - sender: "hnelson"
+    receivers: ["araymond", "iharding"]
+    subject: "[RE] [FW] An offer you can't refuse"
+    body: |
+      On it.
+      ---
+      sender: iharding
+      receivers: araymond, hnelson
+      subject: [FW] An offer you can't refuse
+      Guys, it looks like one of our people is trying to blackmail me.
+      Can you see who sent this message? Keep this to yourselves and 
+      tell nobody.
+    sent_at: "91-12-12 17:21"
+
+  - sender: "hnelson"
+    receivers: ["araymond", "iharding"]
+    subject: "[RE] [RE] [FW] An offer you can't refuse"
+    body: |
+      No luck bossman. Don't know how they did it, but there is no trace
+      of the message in the system. 
+    sent_at: "91-12-12 17:31"
+
+  - sender: "araymond"
+    receivers: ["hnelson", "iharding"]
+    subject: "[RE] [RE] [FW] An offer you can't refuse"
+    body: |
+      I have combed through the not only the message system but the logs
+      from the server and networkind cards. I was able follow the traces
+      the message left in the system, but not who sent it. I'm guessing it
+      Might have been some sort of unauthorized access.
+    sent_at: "91-12-12 20:21"
+
+  - sender: "araymond"
+    receivers: ["iharding"]
+    subject: "[RE] [RE] [FW] An offer you can't refuse"
+    body: |
+      THE MESSAGE BODY IS EMPTY OR HAS BEEN DELETED BY A SYSTEM ADMINISTRATOR.
+    sent_at: "91-12-12 20:23"
+
+  - sender: "UNKOWN SENDER"
+    receivers: ["iharding"]
+    subject: "[RE] An offer you can't refuse"
+    body: |
+      Nelson. You are overdue on getting us the specimens. You have until
+      the end of the month to get them to us or the deal is off.
+    sent_at: "91-12-15 9:51"
+
+  - sender: "UNKOWN SENDER"
+    receivers: ["iharding"]
+    subject: "[RE] [RE] An offer you can't refuse"
+    body: |
+      Nelson. You are overdue on getting us the specimens. You have until
+      the end of the month to get them to us or the deal is off.
+    sent_at: "91-12-17 9:51"
+
   - sender: "TX1S (EXTERNAL)"
     receivers: ["hnelson"]
     subject: "Dinosaur Blood Samples"
@@ -144,5 +226,115 @@ messages:
       LAHNSEU US MROF TIHS IOPSRNETH STPA SI A RPINOSON 
       EMRO WON ORN EREVN EROM RNO WON NVEER EVRENEVREN 
     sent_at: "-x1-197-244 -1"
+
+  - sender: "ebollantlokwe"
+    receivers: ["creyes", "lheily", "rmuldoon", "zebollantlokwe"]
+    subject: "Thescelosaurus Domestication Report June 1991"
+    body: |
+      The initial introduction to the Thescelosaurus herd went better 
+      than expected - they respond well to the same calming techniques 
+      we used with ostriches back home. Zander and I have identified 
+      three individuals that show the most promise for training, 
+      displaying curious rather than fearful behavior around humans.
+      I've named them Sabrina, Jill, and Kelly after Charlie's Angels, 
+      though I call them "Ekon's Angels." We recommend starting with 
+      these three for saddle familiarization next month.
+    sent_at: "91-06-30 16:38"
+
+  - sender: "ebollantlokwe"
+    receivers: ["creyes", "lheily", "rmuldoon", "zebollantlokwe"]
+    subject: "Thescelosaurus Domestication Report July 1991"
+    body: |
+      Sabrina and Jill have accepted saddle weight without panic, 
+      though Kelly remains skittish and may need more time. Zander 
+      successfully completed the first mounted ride on Sabrina 
+      yesterday - short duration, walking pace only, but the animal 
+      remained calm throughout. We're proceeding slowly to build 
+      trust rather than force compliance.
+    sent_at: "91-07-31 17:49"
+
+  - sender: "ebollantlokwe"
+    receivers: ["creyes", "lheily", "rmuldoon", "zebollantlokwe"]
+    subject: "Thescelosaurus Domestication Report August 1991"
+    body: |
+      All three of Ekon's Angels are now accepting riders consistently, 
+      and we've begun extended riding sessions of up to thirty minutes. 
+      The herd's social structure is helping us - the other 
+      Thescelosaurus watch the trained individuals and appear to be 
+      learning that humans on their backs aren't threats. We've started 
+      basic directional training using the same neck-pressure techniques 
+      that work with ostriches.
+    sent_at: "91-08-31 16:51"
+
+  - sender: "ebollantlokwe"
+    receivers: ["creyes", "lheily", "rmuldoon", "zebollantlokwe"]
+    subject: "Thescelosaurus Domestication Report September 1991"
+    body: |
+      Training has accelerated significantly - we now have six rideable 
+      Thescelosaurus for security patrol purposes, and two more are in 
+      saddle familiarization. The animals are responding to verbal 
+      commands in both English and Setswana, though I suspect they're 
+      reading our body language more than understanding words. Guest 
+      riding programs remain months away; while the animals are calm 
+      enough for experienced handlers, they're not yet predictable 
+      enough for untrained tourists.
+
+      We have taken the Angels on several short (3KM)) trail rides, 
+      proving these animals have the stamina for practical patrol work.
+      During one such ride, we encountered the wild Thescelosaurus herd 
+      and the mounts initially showed signs of wanting to rejoin them, 
+      requiring firm handling to maintain control. We were able to keep 
+      the girls focused, but it took considerable effort and demonstrated 
+      that these animals still respond strongly to their natural social 
+      instincts. Based on this and our concerns about predator reactions, 
+      we're developing a desensitization training program to gradually 
+      expose the animals to the sight and sound of raptors and 
+      other predators in controlled settings.
+    sent_at: "91-09-30 17:12"
+
+  - sender: "ebollantlokwe"
+    receivers: ["creyes", "lheily", "rmuldoon", "zebollantlokwe"]
+    subject: "Thescelosaurus Domestication Report October 1991"
+    body: |
+      We encountered our first major setback when a Dakotaraptor 
+      wandered near the training paddock and the entire herd panicked, 
+      with Jill throwing her rider (Zander - minor bruises only). This 
+      confirms what we suspected: the Thescelosaurus retain strong 
+      predator-avoidance instincts despite domestication efforts. 
+      We're implementing desensitization training using recorded 
+      dinosaur calls, but both the security patrol program and 
+      especially the guest riding program will need more time 
+      than initially projected.
+
+      We began predator desensitization training by bringing the 
+      trained animals within visual range of the Acheroraptor 
+      enclosure while mounted. The results were disastrous as all 
+      animals panicked immediately, with Kelly throwing Zander hard 
+      enough to dislocate his shoulder. We clearly moved too quickly 
+      and will need to start with much greater distances and 
+      shorter exposure times.
+    sent_at: "91-10-31 15:29"
+
+  - sender: "ebollantlokwe"
+    receivers: ["creyes", "lheily", "rmuldoon", "zebollantlokwe"]
+    subject: "Thescelosaurus Domestication Report November 1991"
+    body: |
+      Eight animals are now trained for local security patrol work, with four 
+      more in advanced training. However, guest riding programs are still 
+      not ready. These animals require experienced handlers who can read 
+      their body language and respond to signs of stress. I must reiterate 
+      my concerns: these animals will bolt if they detect large predators, 
+      especially the large raptors or the tyrannosaurs, making them unsuitable
+      for tourist rides until we can guarantee controlled routes 
+      away from predator enclosures.
+
+      After November's setback, we've been conducting daily desensitization 
+      sessions at increasing proximity to the Acheroraptor enclosure, and 
+      the results are finally encouraging. Yesterday, Sabrina, Jill, and Kelly 
+      all maintained composure at twenty meters from the fence while the small 
+      raptors were visible, though they remained tense and required constant 
+      reassurance from their riders. This is significant progress, but guest 
+      riding near any predator enclosures is still absolutely not recommended.
+    sent_at: "91-11-30 18:05"
 
 

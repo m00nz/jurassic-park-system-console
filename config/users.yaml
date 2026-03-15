@@ -39,6 +39,16 @@ users:
     role: user
     display_name: "C. Reyes"
 
+  - username: ebollantlokwe
+    password: bollantlokwe5
+    role: user
+    display_name: "E. Bollantlokwe"
+
+  - username: zbollantlokwe
+    password: bollantlokwe5
+    role: user
+    display_name: "Z. Bollantlokwe"
+
   - username: msandoval
     password: sandoval2
     role: user
