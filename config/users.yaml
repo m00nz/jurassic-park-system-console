@@ -1,95 +1,95 @@
 users:
-  - username: jarnold
-    password: youdidit
-    role: admin
-    display_name: "R. Arnold"
-
-  - username: dmalcolm
-    password: lifefindsaway
-    role: user
-    display_name: "Dr. I. Malcolm"
-
-  - username: rgrant
-    password: velociraptor
-    role: user
-    display_name: "Dr. A. Grant"
-
-  - username: gamemaster
-    password: ingsecret
-    role: gm
-    display_name: "J. Hammond"
-
   - username: iharding
     password: jurass1c
     role: user
-    display_name: I. Harding
+    display_name: "I. Harding"
 
   - username: rmuldoon
     password: hunter3
     role: user
-    display_name: R. Muldoon
+    display_name: "R. Muldoon"
 
   - username: hnelson
-    password: timeless1s
+    password: iamthebest
     role: admin
-    display_name: H. Nelson
+    display_name: "H. Nelson"
 
   - username: araymond
     password: tyrann0saurus
     role: admin
-    display_name: A. Raymond
+    display_name: "A. Raymond"
 
   - username: hwu
     password: genetics4
     role: scientist
     display_name: "Dr. H. Wu"
 
-  - username: lharding
+  - username: lheilly
     password: ilikecats7
-    role: user
-    display_name: L. Harding
+    role: scientist
+    display_name: "Dr. L. Heilly"
 
   - username: mchen
     password: olympics0
-    role: user
-    display_name: M. Chen
+    role: scientist
+    display_name: "Dr. M. Chen"
 
   - username: creyes
-    password: dinosaurs1
+    password: timeless1s
     role: user
-    display_name: C. Reyes
+    display_name: "C. Reyes"
 
   - username: msandoval
-    password: baseball7
+    password: sandoval2
     role: user
-    display_name: M. Sandoval 
+    display_name: "M. Sandoval" 
 
   - username: rmartinez
-    password: metallica9
+    password: martinez2
     role: user
-    display_name: R. Martinez
+    display_name: "R. Martinez"
 
   - username: dherrera
-    password: kingkong5
+    password: herrera6
     role: user
-    display_name: D. Herrera
+    display_name: "D. Herrera"
 
   - username: jpmorales
-    password: tesla8
+    password: morales4
     role: user
-    display_name: J. P. Morales
+    display_name: "J. P. Morales"
 
-  - username: tmurphy
-    password: dinosaur1
+  - username: jwilliams
+    password: williams6
     role: park_guest
-    display_name: "T. Murphy"
+    display_name: "J. Williams"
 
-  - username: lmurphy
-    password: computer2
+  - username: sspielberg
+    password: spielberg4
     role: park_guest
-    display_name: "L. Murphy"
+    display_name: "S. Spielberg"
 
-  - username: dgennaro
-    password: lawyerx5
+  - username: mcrichton
+    password: crichton1
     role: park_guest
-    display_name: "D. Gennaro"
+    display_name: "M. Crichton"
+
+  - username: ddopplegang
+    password: dopplegang8
+    role: park_guest
+    display_name: "D. Dopplegang"
+    
+  - username: djones
+    password: jones4
+    role: park_guest
+    display_name: "D. Jones"
+
+  - username: sharding
+    password: harding2
+    role: park_guest
+    display_name: "S. Harding"
+
+  - username: keeper
+    password: gm
+    role: gm
+    display_name: "The Keeper"

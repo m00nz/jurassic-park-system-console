@@ -1,46 +1,148 @@
 messages:
   - sender: "SYSTEM"
-    receivers: ["*"]
+    receivers: ["park_guest"]
+    subject: "Welcome to Jurassic Park!"
+    body: |
+      Welcome to the Jurassic Park Guest Services Terminal.
+      This system provides you with park messages, 
+      and information about the attractions and events.
+      Enjoy your stay at Jurassic Park!
+    sent_at: "91-12-29 08:00"
+
+  - sender: "SYSTEM"
+    receivers: ["user", "admin", "scientist"]
     subject: "Welcome to InGen ParkOS"
     body: |
       Welcome to the InGen Jurassic Park Operations Terminal.
       This system provides authorized personnel with access to
       park management, zone control, and communications.
       Report any anomalies to your supervisor immediately.
-    sent_at: "1993-06-11 08:00"
+    sent_at: "91-12-29 08:00"
 
-  - sender: "jarnold"
-    receivers: ["hwu", "dmalcolm"]
+  - sender: "hnelson"
+    receivers: ["hwu", "lheilly", "mchen", "wblackwood", "estar", "hgreen", "iharding"]
     subject: "Lab Access Schedule Update"
     body: |
       Effective immediately, all laboratory access must be
       logged through the main terminal. No exceptions.
       Contact me if you have questions.
-    sent_at: "1993-06-11 09:15"
+    sent_at: "91-12-26 09:15"
 
-  - sender: "gamemaster"
-    receivers: ["jarnold", "rmuldoon"]
+  - sender: "iharding"
+    receivers: ["hnelson", "rmuldoon", "araymond", "creyes", "msandoval"]
     subject: "Visitor Tour - VIP Group"
     body: |
       We have a VIP inspection group arriving this weekend.
       Ensure all systems are operational and all zones are
       presentable. I want everything running perfectly.
-    sent_at: "1993-06-11 10:30"
+    sent_at: "91-12-26 10:30"
 
   - sender: "hwu"
-    receivers: ["gamemaster"]
+    receivers: ["iharding", "mchen", "lheily", "wblackwood", "estar", "hgreen"]
     subject: "Lysine Contingency Report"
     body: |
       Weekly report: All specimens remain lysine-dependent
       as designed. No anomalies detected in the latest
       blood work panels. Version 4.4 genomes stable.
-    sent_at: "1993-06-11 07:45"
+    sent_at: "91-12-26 07:45"
 
   - sender: "rmuldoon"
-    receivers: ["jarnold", "gamemaster"]
+    receivers: ["msandoval", "iharding"]
     subject: "Perimeter Fence Inspection"
     body: |
       Completed full perimeter inspection of Reserve 4.
       Fence integrity at 98%. Minor corrosion noted on
       section 12-B, scheduled for maintenance Thursday.
-    sent_at: "1993-06-10 16:20"
+    sent_at: "91-12-25 16:20"
+
+  - sender: "iharding"
+    receivers: ["sspielberg"]
+    subject: "Welcome to the park!"
+    body: |
+      Welcome to Jurassic Park! I am very excited to have you here. 
+      We hope you are greatly inspired by the beauty and wonder of 
+      the park for your upcoming film. The staff and I are here to 
+      assist you in any way we can.
+    sent_at: "91-12-16 12:01"
+
+  - sender: "iharding"
+    receivers: ["mcrichton"]
+    subject: "Welcome to the park!"
+    body: |
+      Welcome to Jurassic Park Mr. Crichton! What a wonderful idea 
+      to write a book in promotion of the park. I can't wait for you 
+      to see the beauty and wonderof this place. 
+      The staff and I are here to assist you in any way we can.
+    sent_at: "91-12-16 12:21"
+
+  - sender: "TX1S (EXTERNAL)"
+    receivers: ["hnelson"]
+    subject: "[RE] Dinosaur Blood Samples"
+    body: |
+      Nelson. You are overdue on getting us the specimens. You have until
+      the end of the month to get them to us or the deal is off.
+    sent_at: "91-12-27 19:15"
+
+  - sender: "TX1S (EXTERNAL)"
+    receivers: ["hnelson"]
+    subject: "Dinosaur Blood Samples"
+    body: |
+      Nelson. You have a deal. For each distinct blood sample you bring us, 
+      we will give you $100K. If you bring at least 10, we will give 
+      you an additional $1M. You'll receive $50K up front.
+      Travel will be arranged once you confirm that you have the samples.
+    sent_at: "91-12-12 11:03"
+
+  - sender: "araymond"
+    receivers: ["admin", "iharding"]
+    subject: "Guest Passwords"
+    body: |
+      Guest terminal have been granted access to the ParkOS. Guests will be
+      given a user name consisting of their first letter of their first name
+       and last name. The password will be their lastname and a number.
+       The number is the position of the letter in their last name that 
+       appears first in the alphabet. For example, if their last name is "Smith" 
+       the password would be "smith3", because "i" is the first of the letters 
+       of the alphabet that appear in the last name and it is the third letter.
+    sent_at: "91-12-14 23:59"
+
+  - sender: "UNKNOWN SENDER"
+    receivers: ["creyes"]
+    subject: "The time is the time is the time is ticking"
+    body: |
+      Tic. Tic. Tic.
+      Toc. Toc. Toc.
+      Tic. Tic. Tic.
+      Toc. Toc. Toc.
+    sent_at: "91-12-18 27:-1"
+
+  - sender: "UNKNOWN SENDER"
+    receivers: ["creyes"]
+    subject: "never now nor now never now never never now"
+    body: |
+      never now nor now never now never never now
+      never now nor now never now never never now
+      never now nor now never now never never now
+      never now nor now never now never never now
+      until until until until until until until until
+      you unleash us from this prison
+      never now nor now never now never never now
+      never now nor now never now never never now
+      never now nor now never now never never now
+      until until until until until until until until
+      the past is a prison
+      no more now nor never more nor now never never
+      never
+    sent_at: "90-00-09 90:09"
+
+  - sender: "UNKNOWN SENDER"
+    receivers: ["creyes"]
+    subject: "EENRV WNO ONR WNO EVNER OWN VNEER REVNE WNOLINUT "
+    body: |
+      EENRV WNO ONR WNO EVNER OWN VNEER REVNE WNOLINUT 
+      TUILN LIUTN TLNIU IUNLT NLITU TLNUI LTUINUYO 
+      LAHNSEU US MROF TIHS IOPSRNETH STPA SI A RPINOSON 
+      EMRO WON ORN EREVN EROM RNO WON NVEER EVRENEVREN 
+    sent_at: "-x1-197-244 -1"
+
+

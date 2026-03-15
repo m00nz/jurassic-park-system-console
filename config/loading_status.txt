@@ -1,0 +1,7 @@
+Loading security modules.................... OK
+Loading messages subsystem.................. OK
+Loading zone control matrices............... OK
+Loading park management subsystems.......... OK
+Loading water subsystem .................... OK
+Loading power subsystem .................... OK
+Loading communication subsystem ............ OK

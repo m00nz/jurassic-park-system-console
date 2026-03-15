@@ -1,0 +1,18 @@
+INGEN SYSTEMS BIOS v2.3
+Copyright (C) 1989-1991 International Genetics Technologies, Inc.
+
+Memory Test.......... 1640K OK
+Extended Memory...... 2440K OK
+
+Loading INGEN ParkOS v4.0.5...
+
+Initializing network interface......... OK
+Connecting to Isla Neldar Control Net.. OK
+Loading security modules............... OK
+Loading guest services subsystems...... OK
+
+================================================
+  INGEN ParkOS - GUEST TERMINAL
+  Isla Neldar - Site A
+================================================
+

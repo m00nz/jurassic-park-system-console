@@ -5,7 +5,7 @@ class MessagesMenu(Menu):
     title = "MESSAGES"
 
     def render(self, ctx):
-        inbox = ctx.messages.get_inbox(ctx.username)
+        inbox = ctx.messages.get_inbox(ctx.username, ctx.role)
         sent = ctx.messages.get_sent(ctx.username)
         lines = [
             "MESSAGES",
@@ -32,7 +32,7 @@ class InboxListMenu(Menu):
     title = "INBOX"
 
     def render(self, ctx):
-        messages = ctx.messages.get_inbox(ctx.username)
+        messages = ctx.messages.get_inbox(ctx.username, ctx.role)
         lines = [
             "INBOX",
             "═" * 65,
@@ -62,7 +62,7 @@ class InboxListMenu(Menu):
     def handle_input(self, choice, ctx):
         if choice == "0":
             return "back"
-        messages = ctx.messages.get_inbox(ctx.username)
+        messages = ctx.messages.get_inbox(ctx.username, ctx.role)
         try:
             idx = int(choice) - 1
             if 0 <= idx < len(messages):

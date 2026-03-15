@@ -1,19 +1,35 @@
+import os
 from app.menu_engine import Menu
 
 
 HEADER = (
-    "╔══════════════════════════════════════════╗\n"
-    "║  INGEN JURASSIC PARK OPERATIONS v4.0.5  ║\n"
-    "║  Site A - Isla Neldar Control System     ║\n"
-    "╚══════════════════════════════════════════╝\n"
+    "============================================\n"
+    "=  INGEN JURASSIC PARK OPERATIONS v4.0.5   =\n"
+    "=  Site A - Isla Neldar Control System     =\n"
+    "============================================\n"
 )
+
+_guest_text_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "config", "guest_text.txt"
+)
+with open(_guest_text_path) as _f:
+    GUEST_HEADER = _f.read()
+
+_user_text_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "config", "user_text.txt"
+)
+with open(_user_text_path) as _f:
+    USER_HEADER = _f.read()
 
 
 class MainMenu(Menu):
     title = "MAIN MENU"
 
     def render(self, ctx):
-        lines = [HEADER, ""]
+        if ctx.is_guest():
+            lines = [GUEST_HEADER, "\n"]
+        else:
+            lines = [USER_HEADER, "\n"]
         lines.append("MAIN MENU")
         lines.append("─────────────────────────────────────")
 

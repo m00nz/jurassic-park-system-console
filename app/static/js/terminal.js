@@ -88,6 +88,10 @@
                     await new Promise(r => setTimeout(r, 3000));
                     outputEl.classList.remove("splash-text");
                     break;
+                case "system_status":
+                    await typewriter(item.text);
+                    await new Promise(r => setTimeout(r, 3000));
+                    break;
             }
         }
         processing = false;
@@ -255,6 +259,10 @@
 
     socket.on("splash", function (data) {
         enqueue({ type: "splash", text: data.text });
+    });
+
+    socket.on("system_status", function (data) {
+        enqueue({ type: "system_status", text: data.text });
     });
 
     socket.on("progress", function (data) {

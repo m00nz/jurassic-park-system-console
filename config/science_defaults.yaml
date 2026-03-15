@@ -1,114 +1,178 @@
 dna_sequencing:
   sequenced:
+    - name: "Acheroraptor"
+      completion: "100%"
+      version: "v4.029"
+    - name: "Alamosaurus"
+      completion: "100%"
+      version: "v2.232"
+    - name: "Ankylosaurus"
+      completion: "100%"
+      version: "v1.014"
+    - name: "Dakotaraptor"
+      completion: "100%"
+      version: "v1.376"
+    - name: "Edmontosaurus"
+      completion: "100%"
+      version: "v2.052"
+    - name: "Leptoceratops"
+      completion: "100%"
+      version: "v2.007"
+    - name: "Ornithomimus"
+      completion: "100%"
+      version: "v1.098"
+    - name: "Pachycephalosaurus"
+      completion: "100%"
+      version: "v1.031"
+    - name: "Quetzalcoatlus"
+      completion: "100%"
+      version: "v1.018"
+    - name: "Thescelosaurus"
+      completion: "100%"
+      version: "v3.032"
+    - name: "Triceratops"
+      completion: "100%"
+      version: "v3.064"
     - name: "Tyrannosaurus Rex"
       completion: "100%"
       version: "v4.065"
-    - name: "Velociraptor"
-      completion: "100%"
-      version: "v2.049"
-    - name: "Triceratops"
-      completion: "100%"
-      version: "v3.021"
-    - name: "Brachiosaurus"
-      completion: "100%"
-      version: "v1.098"
-    - name: "Dilophosaurus"
-      completion: "100%"
-      version: "v2.007"
-    - name: "Gallimimus"
-      completion: "100%"
-      version: "v1.034"
-    - name: "Parasaurolophus"
-      completion: "100%"
-      version: "v1.052"
 
   in_progress:
+    - name: "Dilophosaurus"
+      completion: "8%"
+      estimated: "92-04-16"
+    - name: "Gallimimus"
+      completion: "21%"
+      estimated: "92-03-25"
+    - name: "Parasaurolophus"
+      completion: "57%"
+      estimated: "92-02-12"
     - name: "Stegosaurus"
       completion: "67%"
-      estimated: "1993-08-01"
+      estimated: "92-01-01"
     - name: "Pteranodon"
       completion: "42%"
-      estimated: "1993-10-15"
+      estimated: "92-02-19"
     - name: "Compsognathus"
       completion: "89%"
-      estimated: "1993-07-10"
+      estimated: "92-01-10"
     - name: "Metriacanthosaurus"
       completion: "23%"
-      estimated: "1994-01-20"
+      estimated: "92-03-20"
 
   cloned:
+    - name: "Acheroraptor"
+      population: 12
+      pen: "Reserve 4"
+    - name: "Alamosaurus"
+      population: 5
+      pen: "Adventure Park Guided Tour"
+    - name: "Ankylosaurus"
+      population: 4
+      pen: "Adventure Park Guided Tour"
+    - name: "Dakotaraptor"
+      population: 9
+      pen: "Reserve 4"
+    - name: "Edmontosaurus"
+      population: 1
+      pen: "Lagoon"
+    - name: "Leptoceratops"
+      population: 5
+      pen: "Adventure Park Guided Tour"
+    - name: "Ornithomimus"
+      population: 6
+      pen: "Reserve 3"
+    - name: "Pachycephalosaurus"
+      population: 9
+      pen: "Adventure Park Guided Tour"
+    - name: "Quetzalcoatlus"
+      population: 12
+      pen: "Adventure Park Guided Tour""
+    - name: "Thescelosaurus"
+      population: 56
+      pen: "Adventure Park Guided Tour"
+    - name: "Triceratops"
+      population: 7
+      pen: "Adventure Park Guided Tour"
     - name: "Tyrannosaurus Rex"
       population: 1
       pen: "Reserve 1"
-    - name: "Velociraptor"
-      population: 8
-      pen: "Reserve 4"
-    - name: "Triceratops"
-      population: 3
-      pen: "Guided Tour Park"
-    - name: "Brachiosaurus"
-      population: 5
-      pen: "Guided Tour Park"
-    - name: "Dilophosaurus"
-      population: 4
-      pen: "Reserve 2"
-    - name: "Gallimimus"
-      population: 12
-      pen: "Interactive Park"
-    - name: "Parasaurolophus"
-      population: 6
-      pen: "Guided Tour Park"
 
 fauna_catalog:
-  - species: "Tyrannosaurus Rex"
-    period: "Late Cretaceous"
-    diet: "Carnivore"
-    length: "12.3m"
-    status: "Active - Contained"
-  - species: "Velociraptor"
-    period: "Late Cretaceous"
-    diet: "Carnivore"
-    length: "1.8m"
-    status: "Active - High Security"
-  - species: "Triceratops"
-    period: "Late Cretaceous"
-    diet: "Herbivore"
-    length: "9.0m"
-    status: "Active - Contained"
-  - species: "Brachiosaurus"
-    period: "Late Jurassic"
-    diet: "Herbivore"
-    length: "26.0m"
-    status: "Active - Contained"
-  - species: "Dilophosaurus"
-    period: "Early Jurassic"
-    diet: "Carnivore"
-    length: "6.0m"
-    status: "Active - Contained"
-  - species: "Gallimimus"
-    period: "Late Cretaceous"
-    diet: "Omnivore"
-    length: "6.0m"
-    status: "Active - Contained"
-  - species: "Parasaurolophus"
-    period: "Late Cretaceous"
-    diet: "Herbivore"
-    length: "10.0m"
-    status: "Active - Contained"
+    - species: "Acheroraptor"
+      period: "Late Cretaceous"
+      diet: "Carnivore"
+      length: "1.8m"
+      status: "Active - Contained"
+    - species: "Alamosaurus"
+      period: "Late Cretaceous"
+      diet: "Herbivore"
+      length: "28.0m"
+      status: "Active - Contained"
+    - species: "Ankylosaurus"
+      period: "Late Cretaceous"
+      diet: "Herbivore"
+      length: "7.8m"
+      status: "Active - Contained"
+    - species: "Dakotaraptor"
+      period: "Late Cretaceous"
+      diet: "Carnivore"
+      length: "4.8m"
+      status: "Active - Contained"
+    - species: "Edmontosaurus"
+      period: "Late Cretaceous"
+      diet: "Herbivore"
+      length: "9.1m"
+      status: "Active - Contained"
+    - species: "Leptoceratops"
+      period: "Late Cretaceous"
+      diet: "Herbivore"
+      length: "1.9m"
+      status: "Active - Contained"
+    - species: "Ornithomimus"
+      period: "Late Cretaceous"
+      diet: "Carnivore"
+      length: "3.8m"
+      status: "Active - Contained"
+    - species: "Pachycephalosaurus"
+      period: "Late Cretaceous"
+      diet: "4.6m"
+      length: "Herbivore"
+      status: "Active - Contained"
+    - species: "Quetzalcoatlus"
+      period: "Late Cretaceous"
+      diet: "Omnivore"
+      length: "10.0m (wingspan)"
+      status: "Active - Contained"
+    - species: "Thescelosaurus"
+      period: "Late Cretaceous"
+      diet: "Herbivore"
+      length: "3.4m"
+      status: "Active - Contained"
+    - species: "Triceratops"
+      period: "Late Cretaceous"
+      diet: "Herbivore"
+      length: "8.6m"
+      status: "Active - Contained"
+    - species: "Tyrannosaurus Rex"
+      period: "Late Cretaceous"
+      diet: "Carnivore"
+      length: "12.3m"
+      status: "Active - Contained"
 
 vet_reports:
   - subject: "T-Rex (Rexy)"
-    date: "1993-06-10"
-    author: "Dr. G. Harding"
+    date: "91-12-25"
+    author: "Dr. L. Heily"
     status: "Healthy"
     notes: |
       Feeding normal. No signs of distress. Weight stable at
       6.8 metric tons. Minor abrasion on left forelimb healing
       well. Lysine supplement administered on schedule.
 
-  - subject: "Velociraptor Pack - Alpha (The Big One)"
-    date: "1993-06-09"
-    author: "Dr. G. Harding"
+  - subject: "Dakotaraptor Pack - Alpha (The Big One)"
+    date: "91-12-19"
+    author: "Dr. L. Heily"
     status: "Caution"
     notes: |
       Alpha female continues to display elevated aggression.
@@ -117,44 +181,43 @@ vet_reports:
       since introduction of new alpha.
 
   - subject: "Triceratops (Lady Margaret)"
-    date: "1993-06-08"
-    author: "Dr. G. Harding"
+    date: "91-12-18"
+    author: "Dr. L. Heily"
     status: "Under Observation"
     notes: |
       Intermittent lethargy and dilated pupils. Suspect
       ingestion of West Indian Lilac berries. Stone
       gizzard contents being analyzed. Lysine levels normal.
 
-  - subject: "Brachiosaurus Herd"
-    date: "1993-06-10"
-    author: "Dr. G. Harding"
+  - subject: "Alamosaurus Herd"
+    date: "91-11-25"
+    author: "Dr. L. Heily"
     status: "Healthy"
     notes: |
-      All five specimens in good health. Grazing patterns
+      All specimens in good health. Grazing patterns
       normal. Youngest specimen growing at expected rate.
       No respiratory issues detected.
 
-  - subject: "Dilophosaurus Group"
-    date: "1993-06-07"
-    author: "Dr. G. Harding"
+  - subject: "Acheroraptor Group"
+    date: "91-11-17"
+    author: "Dr. L. Heily"
     status: "Healthy"
     notes: |
-      All four specimens accounted for. Venom sac production
-      appears normal. Frill display behavior within expected
+      All specimens accounted for. Display behavior within expected
       parameters. Feeding response strong.
 
 research_notes:
   - author: "Dr. H. Wu"
-    date: "1993-06-09"
+    date: "91-12-14"
     title: "Lysine Contingency Status"
     content: |
       All specimens remain lysine-dependent as designed.
       Version 4.4 genomes show no sign of adaptation to
       lysine deficiency. Failsafe integrity confirmed.
-      Next scheduled review: 1993-07-09.
+      Next scheduled review: 91-12-09.
 
   - author: "Dr. H. Wu"
-    date: "1993-06-05"
+    date: "91-11-25"
     title: "Genome Version 4.065 - T-Rex Stability Report"
     content: |
       Version 4.065 genome demonstrates stable phenotype
@@ -162,9 +225,9 @@ research_notes:
       positions 1247-1298 holding without mutation drift.
       Recommend this version as production baseline.
 
-  - author: "Dr. L. Harding"
-    date: "1993-06-08"
-    title: "Behavioral Observation - Velociraptor Communication"
+  - author: "Dr. L. Heily"
+    date: "91-11-18"
+    title: "Behavioral Observation - Dakotaraptor Communication"
     content: |
       Continued documentation of complex vocalization patterns
       in the raptor pack. At least 14 distinct call types
@@ -172,10 +235,10 @@ research_notes:
       behavior. Further study recommended.
 
   - author: "Dr. H. Wu"
-    date: "1993-06-02"
+    date: "91-11-12"
     title: "Pteranodon Sequencing - Progress Update"
     content: |
       Pteranodon genome assembly at 42%. Significant gaps in
       wing membrane protein coding regions. Sourcing additional
-      amber samples from Site B storage. Estimated completion
-      pushed to October.
+      samples from Site B storage. Estimated completion
+      pushed to February.

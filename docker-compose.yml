@@ -6,6 +6,8 @@ services:
     volumes:
       - ./data:/app/data
       - ./config:/app/config
+      - ./app:/app/app
     environment:
       - FLASK_SECRET_KEY=change-me-for-your-game-session
+      - FLASK_DEBUG=1
     restart: unless-stopped

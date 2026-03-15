@@ -3,39 +3,28 @@ import eventlet
 from flask import request
 from flask_socketio import emit
 
-from app.menu_engine import MenuContext
+from app.menu_engine import MenuContext, ZONES
 from app import operations
 
 sessions = {}
 
 _splash_path = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "config", "boot_screen.txt"
+    os.path.dirname(os.path.abspath(__file__)), "..", "config", "splash_screen.txt"
 )
 with open(_splash_path) as _f:
     SPLASH_ART = _f.read()
 
-BOOT_TEXT = """\
-INGEN SYSTEMS BIOS v2.3
-Copyright (C) 1989-1993 International Genetics Technologies, Inc.
+_boot_text_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "config", "boot_text.txt"
+)
+with open(_boot_text_path) as _f:
+    BOOT_TEXT = _f.read()
 
-Memory Test.......... 640K OK
-Extended Memory...... 16384K OK
-
-Loading INGEN ParkOS v4.0.5...
-
-Initializing network interface......... OK
-Connecting to Isla Neldar Control Net.. OK
-Loading security modules............... OK
-Loading park management subsystems..... OK
-Loading zone control matrices.......... OK
-
-════════════════════════════════════════════════
-  INGEN JURASSIC PARK - OPERATIONS TERMINAL
-  Isla Neldar - Site A
-  RESTRICTED ACCESS - AUTHORIZED PERSONNEL ONLY
-════════════════════════════════════════════════
-
-"""
+_loading_status_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "config", "loading_status.txt"
+)
+with open(_loading_status_path) as _f:
+    LOADING_STATUS = _f.read()
 
 
 def register_handlers(socketio, auth, state, messages=None):
@@ -201,6 +190,8 @@ def register_handlers(socketio, auth, state, messages=None):
                 ctx = _make_ctx(session)
                 display = user.get("display_name", user["username"])
                 role_label = user["role"].upper()
+                if ctx.is_admin():
+                    _render_loading_status(session)
 
                 emit("clear")
                 emit(
@@ -214,6 +205,7 @@ def register_handlers(socketio, auth, state, messages=None):
                         "effect": "instant",
                     },
                 )
+                emit("prompt", {"text": "Loading...", "password": False})
                 emit("output", {"text": main.render(ctx), "effect": "instant"})
                 emit("prompt", {"text": main.get_prompt(ctx), "password": False})
             else:
@@ -269,3 +261,86 @@ def register_handlers(socketio, auth, state, messages=None):
         else:
             session["menu_stack"].append(result)
             _render_current_menu(session)
+
+    def _render_loading_status(session):
+        if not session["authenticated"]:
+            return
+        ctx = _make_ctx(session)
+        if ctx.is_admin():
+            emit("output", {"text": LOADING_STATUS, "effect": "typewriter"})
+            emit("system_status", {"text": _loading_status_text(ctx), "effect": "typewriter"})
+
+    def _loading_status_text(ctx):
+        unknown_status = "██ UNKNOWN ██"
+        lines = []
+        lines.append("Detecting zone status....................... STARTED")
+        for zone_key, zone_name in ZONES:
+            gate = ctx.state.get(f"zone.{zone_key}.gate", unknown_status).upper()
+            power = ctx.state.get(f"zone.{zone_key}.power", unknown_status).upper()
+            system = ctx.state.get(f"zone.{zone_key}.system", unknown_status)
+            status = _status_indicator(system)
+            zone_name_len = len(zone_name)
+            zone_name_len_padding = (34 - zone_name_len) * "."
+            if system == "offline":
+                lines.append(f".. {zone_name} state {zone_name_len_padding} ██ OFFLINE ██")
+                lines.append(f".. {zone_name} power {zone_name_len_padding} {unknown_status}")
+                lines.append(f".. {zone_name} gates {zone_name_len_padding} {unknown_status}")
+            else:
+                lines.append(f".. {zone_name} state {zone_name_len_padding} {status}")
+                lines.append(f".. {zone_name} power {zone_name_len_padding} {power}")
+                lines.append(f".. {zone_name} gates {zone_name_len_padding} {gate}")
+        lines.append("Detecting zone status....................... DONE")
+        # lines.append("-" * 52)
+        lines.append("Detecting infrastructure status............. STARTED")
+        lines.append("Detecting power subsystem status............ STARTED")
+
+        main_gen = ctx.state.get("infra.power.main_generator", unknown_status).upper()
+        lines.append(f".. power plant status ...................... {main_gen}")
+
+        backup_gen = ctx.state.get("infra.power.backup_generator", unknown_status).upper()
+        lines.append(f".. backup generator status.................. {backup_gen}")
+
+        fuel = ctx.state.get("infra.power.fuel_reserves", unknown_status)
+        if int(fuel) < 5:
+            lines.append(".. fuel reserves ............................ ██ LEVEL CRITICAL ██")
+        elif int(fuel) < 20:
+            lines.append(".. fuel reserves ............................ LOW LEVEL WARNING")
+        lines.append(f".. fuel reserves ........................... {fuel}%")
+
+        lines.append("Detecting power subsystem status............ DONE")
+        lines.append("Detecting water subsystem status............ STARTED")
+
+        pump = ctx.state.get("infra.water.main_pump", unknown_status).upper()
+        lines.append(f".. main pump status ........................ {pump}")
+        
+        treat = ctx.state.get("infra.water.treatment_facility", unknown_status).upper()
+        lines.append(f".. treatment facility status ............... {treat}")
+        
+        res = ctx.state.get("infra.water.reservoir_level", unknown_status)
+        if int(res) < 15:
+            lines.append(".. reservoir level ......................... ██ LEVEL CRITICAL ██")
+        elif int(res) < 50:
+            lines.append(".. reservoir level ......................... LOW LEVEL WARNING")
+        lines.append(f".. reservoir level ......................... {res}%")
+
+        lines.append("Detecting water subsystem status............ DONE")
+        lines.append("Detecting communication subsystem status.... STARTED")
+
+        radio = ctx.state.get("infra.comms.radio_network", unknown_status).upper()
+        lines.append(f".. radio network ........................... {radio}")
+
+        sat = ctx.state.get("infra.comms.satellite_uplink", unknown_status).upper()
+        lines.append(f".. satellite uplink ........................ {sat}")
+
+        sensors = ctx.state.get("infra.comms.perimeter_sensors", unknown_status).upper()
+        lines.append(f".. perimeter sensors ....................... {sensors}")
+
+        lines.append("Detecting communication subsystem status.... DONE")
+        lines.append("Detecting infrastructure status............. DONE")
+        lines.append("System detection status complete............ OK")
+        return "\n".join(lines)
+
+    def _status_indicator(value):
+        if value == "offline":
+            return "██ OFFLINE ██"
+        return value.upper()

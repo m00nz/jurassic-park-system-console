@@ -16,13 +16,13 @@ class MessageManager:
     def reload(self):
         self._load()
 
-    def get_inbox(self, username):
+    def get_inbox(self, username, role):
         """Return messages where username is a receiver or receivers contains '*'."""
         username = username.lower()
         results = []
         for msg in self._messages:
             receivers = [r.lower() for r in msg.get("receivers", [])]
-            if "*" in receivers or username in receivers:
+            if "*" in receivers or username in receivers or role.lower() in receivers:
                 results.append(msg)
         return sorted(results, key=lambda m: m.get("sent_at", ""), reverse=True)
 

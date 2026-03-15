@@ -1,0 +1,95 @@
+users:
+  - username: jarnold
+    password: youdidit
+    role: admin
+    display_name: "R. Arnold"
+
+  - username: dmalcolm
+    password: lifefindsaway
+    role: user
+    display_name: "Dr. I. Malcolm"
+
+  - username: rgrant
+    password: velociraptor
+    role: user
+    display_name: "Dr. A. Grant"
+
+  - username: gamemaster
+    password: ingsecret
+    role: gm
+    display_name: "J. Hammond"
+
+  - username: iharding
+    password: jurass1c
+    role: user
+    display_name: I. Harding
+
+  - username: rmuldoon
+    password: hunter3
+    role: user
+    display_name: R. Muldoon
+
+  - username: hnelson
+    password: timeless1s
+    role: admin
+    display_name: H. Nelson
+
+  - username: araymond
+    password: tyrann0saurus
+    role: admin
+    display_name: A. Raymond
+
+  - username: hwu
+    password: genetics4
+    role: scientist
+    display_name: "Dr. H. Wu"
+
+  - username: lharding
+    password: ilikecats7
+    role: user
+    display_name: L. Harding
+
+  - username: mchen
+    password: olympics0
+    role: user
+    display_name: M. Chen
+
+  - username: creyes
+    password: dinosaurs1
+    role: user
+    display_name: C. Reyes
+
+  - username: msandoval
+    password: baseball7
+    role: user
+    display_name: M. Sandoval 
+
+  - username: rmartinez
+    password: metallica9
+    role: user
+    display_name: R. Martinez
+
+  - username: dherrera
+    password: kingkong5
+    role: user
+    display_name: D. Herrera
+
+  - username: jpmorales
+    password: tesla8
+    role: user
+    display_name: J. P. Morales
+
+  - username: tmurphy
+    password: dinosaur1
+    role: park_guest
+    display_name: "T. Murphy"
+
+  - username: lmurphy
+    password: computer2
+    role: park_guest
+    display_name: "L. Murphy"
+
+  - username: dgennaro
+    password: lawyerx5
+    role: park_guest
+    display_name: "D. Gennaro"

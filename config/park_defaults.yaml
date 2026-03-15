@@ -1,12 +1,30 @@
 zones:
-  arrival_zone:
-    display_name: "Arrival Zone"
+  arrival_gate:
+    display_name: "Arrival Gate"
     gate: locked
     power: "on"
     system: online
 
   guest_area:
     display_name: "Guest Area"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  visitor_center:
+    display_name: "Visitor Center"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  interactive_park:
+    display_name: "Interactive Park"
+    gate: unlocked
+    power: "on"
+    system: online
+
+  guided_tour_park:
+    display_name: "Adventure Park Guided Tour"
     gate: unlocked
     power: "on"
     system: online
@@ -29,26 +47,14 @@ zones:
     power: "on"
     system: online
 
-  restricted_access:
-    display_name: "Restricted Access"
+  infrastructure_control_facilities:
+    display_name: "Infrastructure Control Facilities"
     gate: locked
     power: "on"
     system: online
 
   lagoon:
     display_name: "Lagoon"
-    gate: unlocked
-    power: "on"
-    system: online
-
-  interactive_park:
-    display_name: "Interactive Park"
-    gate: unlocked
-    power: "on"
-    system: online
-
-  guided_tour_park:
-    display_name: "Guided Tour Park"
     gate: unlocked
     power: "on"
     system: online

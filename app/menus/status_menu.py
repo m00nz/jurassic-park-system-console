@@ -6,7 +6,6 @@ def _status_indicator(value):
         return "██ OFFLINE ██"
     return value.upper()
 
-
 class StatusOverviewMenu(Menu):
     title = "SYSTEM STATUS"
 
@@ -16,7 +15,7 @@ class StatusOverviewMenu(Menu):
         lines.append("═" * 65)
         lines.append("")
 
-        hdr = f"  {'ZONE':<24} {'GATE':<12} {'POWER':<10} {'STATUS'}"
+        hdr = f"  {'ZONE':<35} {'GATE':<12} {'POWER':<10} {'STATUS'}"
         lines.append(hdr)
         lines.append("  " + "─" * 60)
 
@@ -25,7 +24,7 @@ class StatusOverviewMenu(Menu):
             power = ctx.state.get(f"zone.{zone_key}.power", "?").upper()
             system = ctx.state.get(f"zone.{zone_key}.system", "?")
             status = _status_indicator(system)
-            lines.append(f"  {zone_name:<24} {gate:<12} {power:<10} {status}")
+            lines.append(f"  {zone_name:<35} {gate:<12} {power:<10} {status}")
 
         lines.append("")
         lines.append("  INFRASTRUCTURE")
