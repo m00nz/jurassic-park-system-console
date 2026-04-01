@@ -10,12 +10,12 @@ users:
     display_name: "R. Muldoon"
 
   - username: hnelson
-    password: iamthebest
+    password: moneymoneymoney
     role: admin
     display_name: "H. Nelson"
 
   - username: araymond
-    password: tyrann0saurus
+    password: rapt0rs
     role: admin
     display_name: "A. Raymond"
 

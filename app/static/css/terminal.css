@@ -93,25 +93,39 @@ body {
     color: var(--green);
     text-shadow: 0 0 6px var(--green-glow);
     display: none;
-    white-space: pre;
+    align-items: baseline;
 }
 
 #prompt {
     color: var(--green-dim);
+    white-space: pre;
 }
 
 #input-display {
     color: var(--green);
+    white-space: pre;
 }
 
 #cursor {
     animation: blink 1s step-end infinite;
     color: var(--green);
+    white-space: pre;
 }
 
 @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
+}
+
+#hidden-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: none;
+    pointer-events: none;
+    overflow: hidden;
 }
 
 /* Scanlines overlay */

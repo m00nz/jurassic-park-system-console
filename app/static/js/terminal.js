@@ -9,6 +9,7 @@
     const cursorEl = document.getElementById("cursor");
     const screenEl = document.getElementById("screen");
     const crtEl = document.getElementById("crt");
+    const hiddenInput = document.getElementById("hidden-input");
 
     let socket;
     let inputBuffer = "";
@@ -39,16 +40,20 @@
         inputBuffer = "";
         isPassword = password;
         inputDisplayEl.textContent = "";
-        inputLineEl.style.display = "block";
+        inputLineEl.style.display = "flex";
         inputEnabled = true;
         historyIdx = -1;
         tempBuffer = "";
+        hiddenInput.value = "";
+        hiddenInput.focus();
         scrollToBottom();
     }
 
     function hideInputLine() {
         inputLineEl.style.display = "none";
         inputEnabled = false;
+        hiddenInput.blur();
+        hiddenInput.value = "";
     }
 
     /* ── Queue system for sequential rendering ── */
@@ -170,6 +175,7 @@
             : text;
 
         appendOutput(promptEl.textContent + displayText + "\n");
+        hiddenInput.value = "";
         hideInputLine();
 
         if (text && !isPassword) {
@@ -180,7 +186,7 @@
         socket.emit("input", { text: text });
     }
 
-    document.addEventListener("keydown", function (e) {
+    hiddenInput.addEventListener("keydown", function (e) {
         if (!inputEnabled) return;
 
         if (e.key === "Enter") {
@@ -190,6 +196,7 @@
             e.preventDefault();
             if (inputBuffer.length > 0) {
                 inputBuffer = inputBuffer.slice(0, -1);
+                syncHiddenInput();
                 updateInputDisplay();
             }
         } else if (e.key === "ArrowUp") {
@@ -202,6 +209,7 @@
                     historyIdx--;
                 }
                 inputBuffer = history[historyIdx];
+                syncHiddenInput();
                 updateInputDisplay();
             }
         } else if (e.key === "ArrowDown") {
@@ -214,18 +222,32 @@
                     historyIdx = -1;
                     inputBuffer = tempBuffer;
                 }
+                syncHiddenInput();
                 updateInputDisplay();
             }
-        } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
-            e.preventDefault();
-            inputBuffer += e.key;
-            updateInputDisplay();
         }
     });
 
-    /* Clicking the screen focuses input (for mobile / general UX) */
+    hiddenInput.addEventListener("input", function () {
+        if (!inputEnabled) return;
+        inputBuffer = hiddenInput.value;
+        updateInputDisplay();
+    });
+
+    function syncHiddenInput() {
+        hiddenInput.value = inputBuffer;
+    }
+
+    document.addEventListener("keydown", function () {
+        if (inputEnabled && document.activeElement !== hiddenInput) {
+            hiddenInput.focus();
+        }
+    });
+
     screenEl.addEventListener("click", function () {
-        /* no-op but keeps attention on the page */
+        if (inputEnabled) {
+            hiddenInput.focus();
+        }
     });
 
     /* ── Socket.IO connection ── */
