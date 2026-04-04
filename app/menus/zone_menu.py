@@ -15,7 +15,7 @@ class ZoneListMenu(Menu):
         lines.append("ZONE MANAGEMENT")
         lines.append("═" * 65)
         lines.append("")
-        hdr = f"  {'#':<4} {'ZONE':<24} {'GATE':<12} {'POWER':<10} {'STATUS'}"
+        hdr = f"  {'#':<4} {'ZONE':<36} {'GATE':<12} {'POWER':<10} {'STATUS'}"
         lines.append(hdr)
         lines.append("  " + "─" * 60)
 
@@ -25,7 +25,7 @@ class ZoneListMenu(Menu):
             system = ctx.state.get(f"zone.{zone_key}.system", "?")
             status = _status_indicator(system)
             lines.append(
-                f"  {i:<4} {zone_name:<24} {gate:<12} {power:<10} {status}"
+                f"  {i:<4} {zone_name.strip():<36} {gate:<12} {power:<10} {status}"
             )
 
         lines.append("")

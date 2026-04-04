@@ -1,6 +1,6 @@
 messages:
   - sender: "SYSTEM"
-    receivers: ["park_guest"]
+    receivers: ["sharding", "djones", "ddopplegang"]
     subject: "Welcome to Jurassic Park!"
     body: |
       Welcome to the Jurassic Park Guest Services Terminal.
@@ -338,3 +338,38 @@ messages:
     sent_at: "91-11-30 18:05"
 
 
+  - sender: "wblackwood"
+    receivers: ["ddopplegang"]
+    subject: "It ain't only dinos buddy."
+    body: |
+      Devon. I refuse to say more than absolutely necessary on this unsecured 
+      channel, but will can not say too much on this damn device. You can find
+      me at the research center. Not that theater you have up at the 
+      visitor centre. The one in the classified area. That is where the real science 
+      happens.   
+    sent_at: "91-12-30 15:49"
+
+
+  - sender: "rmuldoon"
+    receivers: ["djones"]
+    subject: "Glad you're here kid"
+    body: |
+      Debbie, glad you accepted the offer. We need all the good people 
+      we can get around around. I'll fill you in on the details, but
+      it's not just the Rexy or the raptors you gotta look out for, not 
+      that you can underestimate them buggers. Especially the raptors. They're
+      much smarter than you think. Nah, some of the people are right cunts, and 
+      don't pass the pub test. We'll meet up for a pint when I get off my shift.
+    sent_at: "91-12-30 15:22"
+
+
+  - sender: "iharding"
+    receivers: ["sharding"]
+    subject: "Excited to have you here!"
+    body: |
+      Sam, it is such a pleasure that you have accepted my invitation. And while 
+      finally sharing this secret work with you would have happened sooner or later
+      I have accelerated the matter, for I needed the help of someone I trusted, 
+      and I do not know who here I can trust. Someone here, dear niece, has been 
+      blackmailing me. 
+    sent_at: "91-12-30 8:14"

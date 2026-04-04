@@ -28,7 +28,7 @@ class MenuContext:
         self._broadcast_fn = broadcast_fn
 
     def is_admin(self):
-        return self.role in ("admin", "gm")
+        return self.role in ("admin")
 
     def is_gm(self):
         return self.role == "gm"
