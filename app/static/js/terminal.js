@@ -192,13 +192,6 @@
         if (e.key === "Enter") {
             e.preventDefault();
             submitInput();
-        } else if (e.key === "Backspace") {
-            e.preventDefault();
-            if (inputBuffer.length > 0) {
-                inputBuffer = inputBuffer.slice(0, -1);
-                syncHiddenInput();
-                updateInputDisplay();
-            }
         } else if (e.key === "ArrowUp") {
             e.preventDefault();
             if (!isPassword && history.length > 0) {
